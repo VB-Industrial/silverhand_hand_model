@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="silverhand_hand">
+  <xacro:arg name="body_color" default="0.0 0.15 0.85 1"/>
+  <xacro:arg name="finger_color" default="0.85 0.85 0.88 1"/>
+  <xacro:include filename="$(find silverhand_hand_model)/urdf/silverhand_hand_macro.urdf.xacro"/>
+  <xacro:silverhand_hand
+    prefix=""
+    body_color="$(arg body_color)"
+    finger_color="$(arg finger_color)"/>
+</robot>

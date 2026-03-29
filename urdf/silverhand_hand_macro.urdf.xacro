@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<robot name="silverhand_hand_macro" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro
+    name="silverhand_hand"
+    params="prefix parent:='' xyz:='0 0 0' rpy:='0 0 0' body_color:='0.0 0.15 0.85 1' finger_color:='0.85 0.85 0.88 1'">
+    <link name="${prefix}base_link"/>
+
+    <xacro:if value="${parent != ''}">
+      <joint name="${prefix}mount_joint" type="fixed">
+        <origin xyz="${xyz}" rpy="${rpy}"/>
+        <parent link="${parent}"/>
+        <child link="${prefix}base_link"/>
+      </joint>
+    </xacro:if>
+
+    <link name="${prefix}gripper_link">
+      <inertial>
+        <origin xyz="0.0510509 0.009108 0.0106343" rpy="0 0 0"/>
+        <mass value="0.01"/>
+        <inertia
+          ixx="0.00303336450376"
+          ixy="-0.000437276865508"
+          ixz="0.000629257294877"
+          iyy="0.00404479911567"
+          iyz="0.000130472021025"
+          izz="0.00558234286039"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 1.57"/>
+        <geometry>
+          <mesh filename="package://silverhand_hand_model/meshes/gripper4310.stl"/>
+        </geometry>
+        <material name="">
+          <color rgba="${body_color}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 1.57"/>
+        <geometry>
+          <mesh filename="package://silverhand_hand_model/meshes/gripper4310.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}base_to_gripper_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}gripper_link"/>
+    </joint>
+
+    <link name="${prefix}left_finger">
+      <inertial>
+        <origin xyz="0.0510509 0.009108 0.0106343" rpy="0 0 0"/>
+        <mass value="0.01"/>
+        <inertia
+          ixx="0.00303336450376"
+          ixy="-0.000437276865508"
+          ixz="0.000629257294877"
+          iyy="0.00404479911567"
+          iyz="0.000130472021025"
+          izz="0.00558234286039"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://silverhand_hand_model/meshes/finger50mm-S.stl"/>
+        </geometry>
+        <material name="">
+          <color rgba="${finger_color}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://silverhand_hand_model/meshes/finger50mm-S.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}left_finger_joint" type="prismatic">
+      <origin xyz="0 0.005 0.0642" rpy="1.57 0 3.14"/>
+      <parent link="${prefix}gripper_link"/>
+      <child link="${prefix}left_finger"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="20" lower="-0.00001" upper="0.01" velocity="0.2"/>
+    </joint>
+
+    <link name="${prefix}right_finger">
+      <inertial>
+        <origin xyz="0.0510509 0.009108 0.0106343" rpy="0 0 0"/>
+        <mass value="0.01"/>
+        <inertia
+          ixx="0.00303336450376"
+          ixy="-0.000437276865508"
+          ixz="0.000629257294877"
+          iyy="0.00404479911567"
+          iyz="0.000130472021025"
+          izz="0.00558234286039"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://silverhand_hand_model/meshes/finger50mm-S-1.stl"/>
+        </geometry>
+        <material name="">
+          <color rgba="${finger_color}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://silverhand_hand_model/meshes/finger50mm-S-1.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}right_finger_joint" type="prismatic">
+      <origin xyz="0 -0.005 0.0642" rpy="1.57 0 0"/>
+      <parent link="${prefix}gripper_link"/>
+      <child link="${prefix}right_finger"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="20" lower="-0.00001" upper="0.01" velocity="0.2"/>
+    </joint>
+  </xacro:macro>
+</robot>
