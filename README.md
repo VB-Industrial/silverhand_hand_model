@@ -1,3 +1,3 @@
 # silverhand_hand_model
 
-Standalone Silverhand gripper model package with URDF/Xacro, meshes, RViz config, and a display launch file.
+Отдельный пакет модели захвата SilverHand с URDF/Xacro, мешами, RViz-конфигом и launch-файлом отображения.
